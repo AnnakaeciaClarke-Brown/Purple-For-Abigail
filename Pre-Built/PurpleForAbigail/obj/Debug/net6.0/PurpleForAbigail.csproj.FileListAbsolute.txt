@@ -1,0 +1,10 @@
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/bin/Debug/net6.0/PurpleForAbigail.deps.json
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/bin/Debug/net6.0/PurpleForAbigail.dll
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/bin/Debug/net6.0/PurpleForAbigail.pdb
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/obj/Debug/net6.0/PurpleForAbigail.csproj.AssemblyReference.cache
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/obj/Debug/net6.0/PurpleForAbigail.GeneratedMSBuildEditorConfig.editorconfig
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/obj/Debug/net6.0/PurpleForAbigail.AssemblyInfoInputs.cache
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/obj/Debug/net6.0/PurpleForAbigail.AssemblyInfo.cs
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/obj/Debug/net6.0/PurpleForAbigail.csproj.CoreCompileInputs.cache
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/obj/Debug/net6.0/PurpleForAbigail.dll
+/Users/annakaeciaclarke/Desktop/PurpleForAbigail/obj/Debug/net6.0/PurpleForAbigail.pdb

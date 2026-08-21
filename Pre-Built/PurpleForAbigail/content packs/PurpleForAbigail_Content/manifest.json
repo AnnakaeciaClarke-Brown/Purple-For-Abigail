@@ -1,0 +1,10 @@
+{
+    "Name": "Purple For Abigail - Content",
+    "Author": "annakacey",
+    "Version": "1.0.0",
+    "Description": "Content changes for \"Purple For Abigail\".",
+    "UniqueID": "annakacey.PurpleForAbigailContent",
+    "ContentPackFor": {
+        "UniqueID": "Pathoschild.ContentPatcher"
+    }
+}

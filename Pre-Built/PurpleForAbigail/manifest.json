@@ -1,0 +1,15 @@
+{
+    "Name": "Purple For Abigail",
+    "Author": "annakacey",
+    "Version": "1.0.0",
+    "Description": "Gives a friendship bonus (+2 hearts) when you gift a purple item to Abigail.",
+    "UniqueID": "annakacey.PurpleForAbigail",
+    "EntryDll": "PurpleForAbigail.dll",
+    "MinimumApiVersion": "4.0.0",
+    "Dependencies": [
+        {
+            "UniqueID": "Pathoschild.ContentPatcher",
+            "IsRequired": true
+        }
+    ]
+}

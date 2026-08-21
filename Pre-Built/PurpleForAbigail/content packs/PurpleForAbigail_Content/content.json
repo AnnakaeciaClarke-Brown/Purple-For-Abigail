@@ -1,0 +1,28 @@
+{
+    "Format": "2.8.0",
+    "Changes": [
+        {
+            "Action": "EditData",
+            "Target": "Data/NPCGiftTastes",
+            "TextOperations": [
+                {
+                    "Operation": "Append",
+                    "Target": [
+                        "Fields",
+                        "Abigail",
+                        "1"
+                    ],
+                    "Value": "color_purple",
+                    "Delimiter": " "
+                }
+            ]
+        },
+        {
+            "Action": "EditData",
+            "Target": "Characters/Dialogue/Abigail",
+            "Entries": {
+                "AcceptGift_color_purple": "OMG, it's purple! How'd you know that was my favorite color? Thank you so much, I'll treasure it with all my heart!!"
+            }
+        }
+    ]
+}
