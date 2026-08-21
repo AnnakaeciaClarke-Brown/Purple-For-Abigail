@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PurpleForAbigail")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a74ba6914fcadd20fa3c98fd6b24fbbcede2b8d6")]
 [assembly: System.Reflection.AssemblyProductAttribute("PurpleForAbigail")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PurpleForAbigail")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -8,7 +8,6 @@ namespace PurpleForAbigail
     /// <summary>The mod entry point.</summary>
     internal sealed class ModEntry : Mod
     {
-        // test for github
         /*********
         ** Public methods
         *********/

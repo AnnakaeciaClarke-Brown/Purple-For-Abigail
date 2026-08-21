@@ -43,11 +43,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/annakaeciaclarke/Desktop/Stardew Modding/Purple For Abigail/Pre-Built/PurpleForAbigail/PurpleForAbigail.csproj",
+      "projectUniqueName": "/Users/annakaeciaclarke/Desktop/Stardew-Modding/Purple-For-Abigail/Pre-Built/PurpleForAbigail/PurpleForAbigail.csproj",
       "projectName": "PurpleForAbigail",
-      "projectPath": "/Users/annakaeciaclarke/Desktop/Stardew Modding/Purple For Abigail/Pre-Built/PurpleForAbigail/PurpleForAbigail.csproj",
+      "projectPath": "/Users/annakaeciaclarke/Desktop/Stardew-Modding/Purple-For-Abigail/Pre-Built/PurpleForAbigail/PurpleForAbigail.csproj",
       "packagesPath": "/Users/annakaeciaclarke/.nuget/packages/",
-      "outputPath": "/Users/annakaeciaclarke/Desktop/Stardew Modding/Purple For Abigail/Pre-Built/PurpleForAbigail/obj/",
+      "outputPath": "/Users/annakaeciaclarke/Desktop/Stardew-Modding/Purple-For-Abigail/Pre-Built/PurpleForAbigail/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/annakaeciaclarke/.nuget/NuGet/NuGet.Config"
