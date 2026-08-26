@@ -24,6 +24,20 @@ namespace PurpleForAbigail
             modConfig = Helper.ReadConfig<ModConfig>();
             friendshipBonusAmount = (modConfig.BonusHeartAmount * 250) - 80;
 
+            // max: 2420 (+ 80) points -> 10 hearts (2500 points total)
+            // min: 80 points -> normal loved gift amount
+            if (friendshipBonusAmount > 2420)
+            {
+                friendshipBonusAmount = 2420;
+            }
+            else if (friendshipBonusAmount < 80)
+            {
+                friendshipBonusAmount = 80;
+            }
+
+            // whether to include certain changed NPCs or not
+            // (change this later in the content.json file so players have the choice to completely exclude it 
+            // from the mod or not)
             if (modConfig.UseAbigail)
             {
                 includedNPCs.Add("Abigail", "color_purple");
