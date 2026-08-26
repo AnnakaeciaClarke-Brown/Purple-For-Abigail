@@ -2,6 +2,7 @@ using StardewModdingAPI;
 using StardewValley;
 using HarmonyLib;
 using System;
+using System.Collections.Generic;
 
 namespace PurpleForAbigail
 {
@@ -11,6 +12,8 @@ namespace PurpleForAbigail
         private ModConfig modConfig;
         private static int friendshipBonusAmount;
 
+        private static Dictionary<string, string> includedNPCs = new();
+
         /*********
         ** Public methods
         *********/
@@ -19,16 +22,36 @@ namespace PurpleForAbigail
         public override void Entry(IModHelper helper)
         {
             modConfig = Helper.ReadConfig<ModConfig>();
-            friendshipBonusAmount = modConfig.FriendshipBonusAmount;
+            friendshipBonusAmount = (modConfig.BonusHeartAmount * 250) - 80;
+
+            if (modConfig.UseAbigail)
+            {
+                includedNPCs.Add("Abigail", "color_purple");
+            }
+
+            if (modConfig.UseCaroline)
+            {
+                includedNPCs.Add("Caroline", "color_green");
+            }
+
+            if (modConfig.UseEmily)
+            {
+                includedNPCs.Add("Emily", "color_blue");
+            }
+
+            if (modConfig.UseWizard)
+            {
+                includedNPCs.Add("Wizard", "color_purple");
+            }
 
             // harmony help: https://stardewmodding.wiki.gg/wiki/Tutorial:_Harmony_Patching
             Harmony harmony = new(ModManifest.UniqueID);
 
             harmony.Patch(
                 original: AccessTools.Method(typeof(NPC), nameof(NPC.tryToReceiveActiveObject)),
-                prefix: new HarmonyMethod(typeof(ModEntry), nameof(TryToReceiveActiveObject_Prefix)),
-                postfix: new HarmonyMethod(typeof(ModEntry), nameof(TryToReceiveActiveObject_Postfix))
-            );
+                    prefix: new HarmonyMethod(typeof(ModEntry), nameof(TryToReceiveActiveObject_Prefix)),
+                    postfix: new HarmonyMethod(typeof(ModEntry), nameof(TryToReceiveActiveObject_Postfix))
+                );
         }
 
         private static void TryToReceiveActiveObject_Prefix(Farmer who, bool probe, out Item __state)
@@ -45,37 +68,38 @@ namespace PurpleForAbigail
 
         private static void TryToReceiveActiveObject_Postfix(NPC __instance, Farmer who, bool __result, Item __state)
         {
-            if (CheckForAbigail(__instance.Name))
+            if (includedNPCs.ContainsKey(__instance.Name))
             {
                 if (__result && __state != null)
                 {
-                    if (__state.GetContextTags().Contains("color_purple"))
+                    if (includedNPCs.TryGetValue(__instance.Name, out string colorTag))
                     {
-                        if (who.friendshipData.TryGetValue(__instance.Name, out Friendship friendship))
+                        if (__state.GetContextTags().Contains(colorTag))
                         {
-                            // gives player 420 friendship points with Abigail by default (since a loved gift 
-                            // already gives 80 points) should amount to 2 hearts total gained. Amount can be
-                            // changed by player in config)
-                            friendship.Points += friendshipBonusAmount;
+                            if (who.friendshipData.TryGetValue(__instance.Name, out Friendship friendship))
+                            {
+                                // gives player 420 friendship points with Abigail by default (since a loved gift 
+                                // already gives 80 points) should amount to 2 hearts total gained. Amount can be
+                                // changed by player in config)
+                                friendship.Points += friendshipBonusAmount;
+                            }
                         }
                     }
                 }
             }
         }
-
-        private static bool CheckForAbigail(string npcName)
-        {
-            if (string.Equals(npcName, "Abigail", StringComparison.Ordinal))
-            {
-                return true;
-            }
-
-            return false;
-        }
     }
 
     public sealed class ModConfig
     {
-        public int FriendshipBonusAmount { get; set; } = 420;
+        public int BonusHeartAmount { get; set; } = 2;
+
+        public bool UseAbigail { get; set; } = true;
+
+        public bool UseCaroline { get; set; } = true;
+
+        public bool UseEmily { get; set; } = true;
+
+        public bool UseWizard { get; set; } = true;
     }
 }
