@@ -23,6 +23,75 @@
             "Entries": {
                 "AcceptGift_color_purple": "OMG, it's purple! How'd you know that was my favorite color? Thank you so much, I'll treasure it with all my heart!!"
             }
+        },
+        {
+            "Action": "EditData",
+            "Target": "Data/NPCGiftTastes",
+            "TextOperations": [
+                {
+                    "Operation": "Append",
+                    "Target": [
+                        "Fields",
+                        "Caroline",
+                        "1"
+                    ],
+                    "Value": "color_green",
+                    "Delimiter": " "
+                }
+            ]
+        },
+        {
+            "Action": "EditData",
+            "Target": "Characters/Dialogue/Caroline",
+            "Entries": {
+                "AcceptGift_color_green": "Oh, would you look at that. It's green just like my hair!! How thoughtful of you, thank you!"
+            }
+        },
+        {
+            "Action": "EditData",
+            "Target": "Data/NPCGiftTastes",
+            "TextOperations": [
+                {
+                    "Operation": "Append",
+                    "Target": [
+                        "Fields",
+                        "Emily",
+                        "1"
+                    ],
+                    "Value": "color_blue",
+                    "Delimiter": " "
+                }
+            ]
+        },
+        {
+            "Action": "EditData",
+            "Target": "Characters/Dialogue/Emily",
+            "Entries": {
+                "AcceptGift_color_blue": "Hey it's blue! Just like my hair, tehe. Thanks @!!"
+            }
+        },
+        {
+            "Action": "EditData",
+            "Target": "Data/NPCGiftTastes",
+            "TextOperations": [
+                {
+                    "Operation": "Append",
+                    "Target": [
+                        "Fields",
+                        "Wizard",
+                        "1"
+                    ],
+                    "Value": "color_purple",
+                    "Delimiter": " "
+                }
+            ]
+        },
+        {
+            "Action": "EditData",
+            "Target": "Characters/Dialogue/Wizard",
+            "Entries": {
+                "AcceptGift_color_purple": "What a coincidence. It's purple like my hair! Also happens to be my favorite color. Thanks a lot!"
+            }
         }
     ]
 }
