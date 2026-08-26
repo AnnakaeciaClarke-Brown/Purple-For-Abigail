@@ -8,6 +8,9 @@ namespace PurpleForAbigail
     /// <summary>The mod entry point.</summary>
     internal sealed class ModEntry : Mod
     {
+        private ModConfig modConfig;
+        private static int friendshipBonusAmount;
+
         /*********
         ** Public methods
         *********/
@@ -15,6 +18,9 @@ namespace PurpleForAbigail
         /// <param name="helper">Provides simplified APIs for writing mods.</param>
         public override void Entry(IModHelper helper)
         {
+            modConfig = Helper.ReadConfig<ModConfig>();
+            friendshipBonusAmount = modConfig.FriendshipBonusAmount;
+
             // harmony help: https://stardewmodding.wiki.gg/wiki/Tutorial:_Harmony_Patching
             Harmony harmony = new(ModManifest.UniqueID);
 
@@ -47,9 +53,10 @@ namespace PurpleForAbigail
                     {
                         if (who.friendshipData.TryGetValue(__instance.Name, out Friendship friendship))
                         {
-                            // gives player 420 friendship points with Abigail (since a loved gift already gives 80 points)
-                            // should amount to 2 hearts total gained
-                            friendship.Points += 420;
+                            // gives player 420 friendship points with Abigail by default (since a loved gift 
+                            // already gives 80 points) should amount to 2 hearts total gained. Amount can be
+                            // changed by player in config)
+                            friendship.Points += friendshipBonusAmount;
                         }
                     }
                 }
@@ -65,5 +72,10 @@ namespace PurpleForAbigail
 
             return false;
         }
+    }
+
+    public sealed class ModConfig
+    {
+        public int FriendshipBonusAmount { get; set; } = 420;
     }
 }
